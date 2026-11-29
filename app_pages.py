@@ -231,13 +231,17 @@ def render(site_dir, word_d, wm_w, wm_h, font_links, store_links, art, badge_sym
 <meta name="twitter:card" content="summary_large_image">
 <script>
   // Phones go straight to their store (link previews don't run this, so they read the tags above).
+  // If the page stays open (?stay), both badges open that phone's store.
   (function () {{
     var links = {redirect};
-    if (/[?&]stay\\b/.test(location.search)) return;
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var target = /Android/i.test(ua) ? links.android : (ios ? links.ios : "");
-    if (target) location.replace(target);
+    if (!target) return;
+    document.addEventListener("DOMContentLoaded", function () {{
+      Array.prototype.forEach.call(document.querySelectorAll(".app-store"), function (a) {{ a.href = target; }});
+    }});
+    if (!/[?&]stay\\b/.test(location.search)) location.replace(target);
   }})();
 </script>
 {font_links}

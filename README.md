@@ -29,6 +29,12 @@ transparent margin and is otherwise untouched. Keep them as they are: both
 guidelines forbid changing the artwork, and that includes dimming a badge for an app
 that isn't out yet. The footer carries the trademark credit Apple asks for.
 
+On a phone, both badges of an app open that phone's store, so tapping the other
+badge by mistake still lands in the right place. Computers keep each badge's own
+store. Without JavaScript, both badges go to the app's own link (/app, /partner or
+/driver), which does the same. `setStores` in `src/script.js` and `store()` in
+`build.py` hold this.
+
 The Arabic page uses the same English badges. Google's public Arabic badge still has
 the old Play logo.
 
@@ -40,6 +46,11 @@ the old Play logo.
    (Playwright renders `og-image.png`, the link preview image).
 3. Copy everything in `out/site/` to the root of `main` and push. GitHub Pages
    publishes the change within a minute or two.
+
+   Careful: on 25 November 2026 the policy pages (`account-deletion.html`,
+   `customer_policy.html`, `driver-policy.html`, `vendor-policy.html`) were edited
+   on `main` directly, and `pages_text.py` doesn't have those edits yet. Until it
+   does, copy only the pages you changed, never those four.
 
 `out/jeetaklb.html` is the same page without the document wrapper, for the
 Claude artifact preview. It plays the intro on every load and has a Replay

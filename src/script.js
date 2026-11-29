@@ -175,9 +175,13 @@
   }
 
   function setStores(dict) {
+    var os = detectOS();
     each(".store", function (el) {
       var key = el.getAttribute("data-store");
-      var url = linksFor(el.getAttribute("data-app"))[key];
+      var links = linksFor(el.getAttribute("data-app"));
+      // On a phone both badges open that phone's own store, so a tap on the other badge still lands
+      // in the right place. Computers keep each badge's own store.
+      var url = links[key] ? (os && links[os]) || links[key] : "";
       if (url) {
         el.setAttribute("href", url);
         el.setAttribute("target", "_blank");

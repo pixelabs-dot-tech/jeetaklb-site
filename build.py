@@ -170,10 +170,16 @@ def badge_symbols():
             f'width="564" height="168"/></symbol>')
 
 
+# Each app's own link (app_pages.py), which sends a phone to its store. Both badges of an app point there,
+# so without JavaScript a tap on either badge still reaches the right store. script.js then links each
+# badge straight to the store: on a phone, that phone's store whichever badge it is.
+APP_LINKS = {"customer": "/app", "vendor": "/partner", "driver": "/driver"}
+
+
 def store(app, key):
     symbol, w, h, label = BADGES[key]
-    url = STORE_LINKS[app][key]
-    link = f'class="store" href="{url}" target="_blank" rel="noopener"' if url else 'class="store is-soon"'
+    live = STORE_LINKS[app][key]
+    link = f'class="store" href="{APP_LINKS[app]}" target="_blank" rel="noopener"' if live else 'class="store is-soon"'
     return (f'<a {link} data-app="{app}" data-store="{key}" aria-label="{label}">'
             f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true" focusable="false">'
             f'<use href="#{symbol}"/></svg></a>')
