@@ -152,8 +152,22 @@ p { margin: 0; }
 }
 .social-bar .wrap { display: block; text-wrap: balance; }
 .social-ig { font-weight: 600; border-bottom: 2px dotted var(--white); }
-.social-bar:hover .social-ig { border-bottom-style: solid; }
+.social-bar:hover .social-ig,
+.social-line:hover .social-ig { border-bottom-style: solid; }
 .hero .social-bar:focus-visible { outline-color: var(--white); outline-offset: -4px; border-radius: 0; }
+
+/* Or: a line under the store badges, in the hero's own colours. */
+.social-line {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--cream);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  text-wrap: balance;
+}
+.social-line .social-ig { border-bottom-color: var(--orange-lit); }
 
 .hero-top {
   display: flex;

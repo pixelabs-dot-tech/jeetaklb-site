@@ -322,9 +322,19 @@ SIGNS = "\n        ".join(
 # The intro is in the preview only until it's approved for the live site.
 SITE_INTRO = True
 
-# Jeetak's Instagram, linked from the orange strip at the top of the page.
-# Placeholder until the handle is confirmed: https://www.instagram.com/<handle>/
-INSTAGRAM_URL = "https://www.instagram.com/"
+# Jeetak's Instagram, linked from the top of the page. SOCIAL_SPOT picks where:
+# "top" = an orange strip across the very top, "hero" = a line under the store badges.
+# JEETAK_SOCIAL=top|hero overrides it for a one-off build (previews).
+import os  # noqa: E402
+INSTAGRAM_URL = "https://www.instagram.com/jeetaklb/"
+SOCIAL_SPOT = os.environ.get("JEETAK_SOCIAL", "top")
+SOCIAL_TEXT = ('<span data-i18n="socialPre">Follow us on </span><span class="social-ig" data-i18n="socialIg">Instagram</span>'
+               '<span data-i18n="socialPost"> for the latest offers and deals.</span>')
+SOCIAL_TOP = (f'<a class="social-bar" href="{INSTAGRAM_URL}" target="_blank" rel="noopener">'
+              f'<span class="wrap">{SOCIAL_TEXT}</span></a>') if SOCIAL_SPOT == "top" else ""
+SOCIAL_HERO = (f'<a class="social-line" href="{INSTAGRAM_URL}" target="_blank" rel="noopener">{SOCIAL_TEXT}</a>'
+               if SOCIAL_SPOT == "hero" else "")
+assert SOCIAL_SPOT in ("top", "hero"), SOCIAL_SPOT
 
 # ---------------------------------------------------------------- coverage: tags or map
 import hashlib  # noqa: E402
@@ -359,7 +369,7 @@ print("map", MAP_INFO["missing"] and f"missing positions: {MAP_INFO['missing']}"
 
 body = (SRC / "body.html").read_text()
 for key, val in {
-    "WORDMARK_D": WORD_D, "SLOGAN_D": SLOGAN_D, "PIN_D": PIN_D, "INSTAGRAM_URL": INSTAGRAM_URL,
+    "WORDMARK_D": WORD_D, "SLOGAN_D": SLOGAN_D, "PIN_D": PIN_D, "SOCIAL_TOP": SOCIAL_TOP, "SOCIAL_HERO": SOCIAL_HERO,
     "WM_W": WM_W, "WM_H": WM_H, "LOCK_W": LOCK_W, "LOCK_H": LOCK_H, "PIN_W": PIN_W, "PIN_H": PIN_H,
     "BADGE_SYMBOLS": badge_symbols(),
     "STORE_IOS": store("customer", "ios"), "STORE_ANDROID": store("customer", "android"),

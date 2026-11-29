@@ -71,6 +71,7 @@ html.intro-on, .intro-on body { overflow: hidden; }
 .intro-on .hero-copy > :nth-child(3) { animation-delay: 2.41s; }
 .intro-on .hero-copy > :nth-child(4) { animation-delay: 2.49s; }
 .intro-on .hero-copy > :nth-child(5) { animation-delay: 2.57s; }
+.intro-on .hero-copy > :nth-child(6) { animation-delay: 2.65s; }
 .intro-on .hero-art { animation: intro-fade-in 0.8s ease 2s both; }
 
 /* Tap to skip */
