@@ -138,6 +138,23 @@ p { margin: 0; }
 .hero .eyebrow { color: var(--cream); }
 .hero .eyebrow::before { border-top-color: var(--orange-lit); }
 
+/* The orange strip across the top: the whole strip links to Jeetak's Instagram. */
+.social-bar {
+  display: block;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  padding-block: 0.625rem;
+}
+.social-bar .wrap { display: block; text-wrap: balance; }
+.social-ig { font-weight: 600; border-bottom: 2px dotted var(--white); }
+.social-bar:hover .social-ig { border-bottom-style: solid; }
+.hero .social-bar:focus-visible { outline-color: var(--white); outline-offset: -4px; border-radius: 0; }
+
 .hero-top {
   display: flex;
   align-items: center;

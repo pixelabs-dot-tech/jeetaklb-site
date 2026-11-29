@@ -322,6 +322,10 @@ SIGNS = "\n        ".join(
 # The intro is in the preview only until it's approved for the live site.
 SITE_INTRO = True
 
+# Jeetak's Instagram, linked from the orange strip at the top of the page.
+# Placeholder until the handle is confirmed: https://www.instagram.com/<handle>/
+INSTAGRAM_URL = "https://www.instagram.com/"
+
 # ---------------------------------------------------------------- coverage: tags or map
 import hashlib  # noqa: E402
 SITE_MAP = True    # the map replaces the village name tags on the live site (approved 8 Oct 2026)
@@ -355,7 +359,7 @@ print("map", MAP_INFO["missing"] and f"missing positions: {MAP_INFO['missing']}"
 
 body = (SRC / "body.html").read_text()
 for key, val in {
-    "WORDMARK_D": WORD_D, "SLOGAN_D": SLOGAN_D, "PIN_D": PIN_D,
+    "WORDMARK_D": WORD_D, "SLOGAN_D": SLOGAN_D, "PIN_D": PIN_D, "INSTAGRAM_URL": INSTAGRAM_URL,
     "WM_W": WM_W, "WM_H": WM_H, "LOCK_W": LOCK_W, "LOCK_H": LOCK_H, "PIN_W": PIN_W, "PIN_H": PIN_H,
     "BADGE_SYMBOLS": badge_symbols(),
     "STORE_IOS": store("customer", "ios"), "STORE_ANDROID": store("customer", "android"),

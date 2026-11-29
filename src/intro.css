@@ -61,8 +61,10 @@ html.intro-on, .intro-on body { overflow: hidden; }
 }
 
 /* The landing page settles in around the scooter as it lands. */
+.intro-on .social-bar,
 .intro-on .hero-top,
 .intro-on .hero-copy > * { animation: intro-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.intro-on .social-bar { animation-delay: 2.1s; }
 .intro-on .hero-top { animation-delay: 2.15s; }
 .intro-on .hero-copy > :nth-child(1) { animation-delay: 2.25s; }
 .intro-on .hero-copy > :nth-child(2) { animation-delay: 2.33s; }
@@ -73,6 +75,7 @@ html.intro-on, .intro-on body { overflow: hidden; }
 
 /* Tap to skip */
 .intro-skip .intro { animation: none; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+.intro-skip .social-bar,
 .intro-skip .hero-top,
 .intro-skip .hero-copy > *,
 .intro-skip .hero-art { animation: none; }

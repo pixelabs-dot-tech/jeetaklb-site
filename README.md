@@ -38,6 +38,12 @@ store. Without JavaScript, both badges go to the app's own link (/app, /partner 
 The Arabic page uses the same English badges. Google's public Arabic badge still has
 the old Play logo.
 
+## Instagram strip
+
+The orange strip across the top of the page links to Jeetak's Instagram. The link is
+`INSTAGRAM_URL` in `build.py`; the wording is `socialPre`, `socialIg` and
+`socialPost` in `src/script.js` (English and Arabic).
+
 ## Change anything else
 
 1. Edit the files in `src/` (`body.html`, `style.css`, `script.js`, `intro.css`).
