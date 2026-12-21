@@ -25,17 +25,25 @@
   // Phones go straight to their store (link previews don't run this, so they read the tags above).
   // If the page stays open (?stay), both badges open that phone's store.
   (function () {
+    var stay = /[?&]stay\b/.test(location.search);
     // Only the ad's link (?stay) shows the villages under the badges.
-    if (/[?&]stay\b/.test(location.search)) document.addEventListener("DOMContentLoaded", function () { var v = document.getElementById("app-villages"); if (v) v.hidden = false; });
+    if (stay) document.addEventListener("DOMContentLoaded", function () { var v = document.getElementById("app-villages"); if (v) v.hidden = false; });
     var links = {"ios": "https://apps.apple.com/lb/app/jeetak-%D8%AC%D9%8A%D8%AA%D9%83/id6817658758", "android": "https://play.google.com/store/apps/details?id=com.food.jeetak"};
+    // The ad's link also tells each store which campaign sent the visitor, so the store counts the downloads that
+    // came through it (App Store Connect: Analytics, Campaigns; Play Console: Store listings, by UTM campaign).
+    // The App Store link is the one Apple's own campaign link maker gives for the name "ad-freedelivery-dec".
+    if (stay) links = {"ios": "https://apps.apple.com/app/apple-store/id6817658758?pt=127975344&ct=ad-freedelivery-dec&mt=8", "android": "https://play.google.com/store/apps/details?id=com.food.jeetak&referrer=utm_source%3Dinstagram%26utm_medium%3Dad%26utm_campaign%3Dad-freedelivery-dec"};
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var target = /Android/i.test(ua) ? links.android : (ios ? links.ios : "");
-    if (!target) return;
+    if (!target && !stay) return;
+    // On a phone both badges open its own store. On a computer (the ad's link only) each badge keeps its own store.
     document.addEventListener("DOMContentLoaded", function () {
-      Array.prototype.forEach.call(document.querySelectorAll(".app-store"), function (a) { a.href = target; });
+      Array.prototype.forEach.call(document.querySelectorAll(".app-store"), function (a) {
+        a.href = target || (/apple\.com/.test(a.getAttribute("href")) ? links.ios : links.android);
+      });
     });
-    if (!/[?&]stay\b/.test(location.search)) location.replace(target);
+    if (target && !stay) location.replace(target);
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
